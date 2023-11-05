@@ -1,5 +1,6 @@
 import React from "react";
 import NoteList from "./NoteList";
+import ArchiveList from "./ArchiveList";
 import { getData } from "./utils/data";
 
 class NotesApp extends React.Component {
@@ -49,10 +50,10 @@ class NotesApp extends React.Component {
                     <h1>Buat Catatan</h1>
                 </div>
                 <div className="list-section">
-                    <h1>Catatan Aktif</h1>
+                    {/* <h1>Catatan Aktif</h1> */}
                     <NoteList notes={this.state.notes} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} />
-                    <h1>Arsip</h1>
-                    <NoteList notes={this.state.notes} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} />
+                    {/* <h1>Arsip</h1> */}
+                    {/* <ArchiveList notes={this.state.notes} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} /> */}
                 </div>
             </div>
         )

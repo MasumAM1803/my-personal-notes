@@ -1,10 +1,10 @@
 import React from "react";
 
-function NoteItemHeading({ title, createdAt }) {
+function NoteItemHeading({ title, createAt }) {
     return (
         <div className="">
             <h3 className="">{title}</h3>
-            <p className="">{createdAt}</p>
+            <p className="">{createAt}</p>
         </div>
     )
 }

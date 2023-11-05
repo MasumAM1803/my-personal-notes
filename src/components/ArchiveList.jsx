@@ -1,20 +1,21 @@
 import React from 'react';
-// import ContactItem from './ContactItem';
+import NoteItem from './NoteItem'
  
-function ContactList({ contacts, onDelete }) {
+function ArchiveList({ notes, onDelete, onArchive }) {
  return (
-   <div>
+   <div className="">
      {
-       contacts.map((contact) => (
-         <ContactItem 
-          key={contact.id} 
-          id={contact.id} 
-          onDelete={onDelete} 
-          {...contact} />
+       notes.map((note) => (
+         <NoteItem 
+          key={note.id} 
+          id={note.id} 
+          onDelete={onDelete}
+          onArchive={onArchive}
+          {...note} />
        ))
      }
    </div>
  );
 }
  
-export default ContactList;
+export default ArchiveList;
