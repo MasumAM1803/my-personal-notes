@@ -1,13 +1,13 @@
 import React from "react";
 import NoteList from "./NoteList";
 import NoteInput from "./forms/NoteInput";
-import { getData } from "./utils/data";
+import { getInitialData } from "./utils/index";
 
 class NotesApp extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-            notes: getData(),
+            notes: getInitialData(),
         }
 
         this.onAddNotesHandler = this.onAddNotesHandler.bind(this);
