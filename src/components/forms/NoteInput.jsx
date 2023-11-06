@@ -59,11 +59,11 @@ class NoteInput extends React.Component {
    return (
      <form className='contact-input' onSubmit={this.onSubmitChangeEventHandler}>
        <input type="text" placeholder="Title" value={this.state.title} onChange={this.onTitleChangeEventHandler} />
-       <input type="text" placeholder="Body" value={this.state.body} onChange={this.onBodyChangeEventHandler} />
+       <textarea rows={5} style={{ resize: 'none'}} placeholder="Body" value={this.state.body} onChange={this.onBodyChangeEventHandler} />
        <button type="submit">Tambah</button>
      </form>
    )
  }
 }
  
-export default ContactInput;
+export default NoteInput;

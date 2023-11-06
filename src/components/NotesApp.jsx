@@ -1,6 +1,6 @@
 import React from "react";
 import NoteList from "./NoteList";
-import ArchiveList from "./ArchiveList";
+import NoteInput from "./forms/NoteInput";
 import { getData } from "./utils/data";
 
 class NotesApp extends React.Component {
@@ -8,7 +8,6 @@ class NotesApp extends React.Component {
         super(props);
         this.state = {
             notes: getData(),
-            archived: getData(),
         }
 
         this.onAddNotesHandler = this.onAddNotesHandler.bind(this);
@@ -16,7 +15,7 @@ class NotesApp extends React.Component {
         this.onArchiveNotesHandler = this.onArchiveNotesHandler.bind(this);
     }
 
-    onAddNotesHandler({ title, body, archived, createAt }) {
+    onAddNotesHandler({ title, body }) {
         this.setState((prevState) => {
             return {
                 notes: [
@@ -25,8 +24,8 @@ class NotesApp extends React.Component {
                         id: +new Date(),
                         title,
                         body,
-                        archived,
-                        createAt,
+                        archived: false,
+                        createdAt: +new Date(),
                     }
                 ]
             }
@@ -39,8 +38,15 @@ class NotesApp extends React.Component {
     }
 
     onArchiveNotesHandler(id) {
-        const notes = this.state.notes.filter(note => note.id != id);
-        this.setState({ notes })
+    let notes = this.state.notes.filter(note => note.id == id);
+        const filteredNotes = notes.map((note) => {
+            if(note.archived === false) {
+                note.archived = true
+            } else {
+                note.archived = false
+            }
+        })
+        this.setState({ filteredNotes })
     }
 
     render() {
@@ -48,12 +54,11 @@ class NotesApp extends React.Component {
             <div className="notes-app">
                 <div className="form-section">
                     <h1>Buat Catatan</h1>
+                    <NoteInput addNote={this.onAddNotesHandler} />
                 </div>
                 <div className="list-section">
-                    {/* <h1>Catatan Aktif</h1> */}
-                    <NoteList notes={this.state.notes} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} />
-                    {/* <h1>Arsip</h1> */}
-                    {/* <ArchiveList notes={this.state.notes} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} /> */}
+                    <NoteList headingText="Catatan Aktif" notes={this.state.notes.filter(note => !note.archived)} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} />
+                    <NoteList headingText="Arsip" notes={this.state.notes.filter(note => note.archived)} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler}/>
                 </div>
             </div>
         )
