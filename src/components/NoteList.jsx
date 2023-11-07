@@ -3,11 +3,14 @@ import NoteItem from './NoteItem';
  
 function NoteList({ headingText, notes, onDelete, onArchive }) {
  return (
-   <div className="">
-      <h1>{headingText}</h1>
+  <>
+   <div className='note-app__header'>
+    <h1>{headingText}</h1>
+   </div>
+   <div className="notes-list">
      {
         notes.length === 0 ? (
-          <p>Tidak ada data</p>
+          <p className='notes-list__empty-message'>Tidak ada data</p>
         ) : (
           notes.map((note) => (
           <NoteItem 
@@ -20,6 +23,7 @@ function NoteList({ headingText, notes, onDelete, onArchive }) {
        )
      }
    </div>
+  </>
  );
 }
 export default NoteList;

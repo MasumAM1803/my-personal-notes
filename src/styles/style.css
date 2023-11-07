@@ -30,6 +30,7 @@ input::placeholder, textarea::placeholder {
   align-items: center;
   justify-content: center;
   padding: 4px 16px;
+  margin-bottom: 20px;
   border-bottom: 1px solid #aaa;
 }
 

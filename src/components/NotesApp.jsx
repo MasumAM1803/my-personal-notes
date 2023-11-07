@@ -52,11 +52,11 @@ class NotesApp extends React.Component {
     render() {
         return (
             <div className="notes-app">
-                <div className="form-section">
-                    <h1>Buat Catatan</h1>
+                <div className="note-input">
+                    <h1 className="note-app__header">Buat Catatan</h1>
                     <NoteInput addNote={this.onAddNotesHandler} />
                 </div>
-                <div className="list-section">
+                <div className="note-app__body">
                     <NoteList headingText="Catatan Aktif" notes={this.state.notes.filter(note => !note.archived)} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} />
                     <NoteList headingText="Arsip" notes={this.state.notes.filter(note => note.archived)} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler}/>
                 </div>
