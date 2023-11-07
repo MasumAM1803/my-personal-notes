@@ -166,6 +166,10 @@ input::placeholder, textarea::placeholder {
   color: #b00020;
 }
 
+.d-none {
+  display: none;
+}
+
 @media only screen and (min-width: 500px) {
   .notes-list {
     grid-template-columns: 1fr 1fr;
