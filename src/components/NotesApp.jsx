@@ -2,15 +2,18 @@ import React from "react";
 import NoteList from "./NoteList";
 import NoteInput from "./forms/NoteInput";
 import { getInitialData } from "./utils/index";
+import InputSearch from "./InputSearch";
 
 class NotesApp extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
             notes: getInitialData(),
+            query: '',
         }
 
         this.onAddNotesHandler = this.onAddNotesHandler.bind(this);
+        this.onSearchNotesHandler = this.onSearchNotesHandler.bind(this);
         this.onDeleteNotesHandler = this.onDeleteNotesHandler.bind(this);
         this.onArchiveNotesHandler = this.onArchiveNotesHandler.bind(this);
     }
@@ -28,6 +31,14 @@ class NotesApp extends React.Component {
                         createdAt: +new Date(),
                     }
                 ]
+            }
+        })
+    }
+
+    onSearchNotesHandler({ query }) {
+        this.setState(() => {
+            return {
+                query: query.toLowerCase()
             }
         })
     }
@@ -57,8 +68,9 @@ class NotesApp extends React.Component {
                     <NoteInput addNote={this.onAddNotesHandler} />
                 </div>
                 <div className="note-app__body">
-                    <NoteList headingText="Catatan Aktif" notes={this.state.notes.filter(note => !note.archived)} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} />
-                    <NoteList headingText="Arsip" notes={this.state.notes.filter(note => note.archived)} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler}/>
+                    <InputSearch searchNote={this.onSearchNotesHandler}/>
+                    <NoteList headingText="Catatan Aktif" notes={!this.state.query ?  this.state.notes.filter(note => !note.archived) : this.state.notes.filter(note => !note.archived && note.title.toLowerCase().includes(this.state.query))} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler} />
+                    <NoteList headingText="Arsip" notes={!this.state.query ?  this.state.notes.filter(note => note.archived) : this.state.notes.filter(note => note.archived && note.title.toLowerCase().includes(this.state.query))} onDelete={this.onDeleteNotesHandler} onArchive={this.onArchiveNotesHandler}/>
                 </div>
             </div>
         )
