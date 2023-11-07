@@ -1,5 +1,4 @@
 import React from "react";
-// import { formattedDate } from "./utils/formatDate"
 
 function NoteItemContent({ title, createdAt, body }) {
     const options = {
